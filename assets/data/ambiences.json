@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "Forest Focus",
+    "tag": "Focus",
+    "durationSec": 180,
+    "imageAsset": "assets/images/forest.jpg",
+    "audioAsset": "assets/audio/forest_loop.mp3",
+    "description": "Deep focus in the woods with birds and wind.",
+    "sensoryChips": ["Breeze", "Birds", "Nature"]
+  },
+  {
+    "id": "2",
+    "title": "Midnight Rain",
+    "tag": "Sleep",
+    "durationSec": 300,
+    "imageAsset": "assets/images/rain.jpg",
+    "audioAsset": "assets/audio/rain_loop.mp3",
+    "description": "Heavy rain on a tin roof for deep sleep.",
+    "sensoryChips": ["Rain", "Darkness", "White Noise"]
+  },
+  {
+    "id": "3",
+    "title": "Morning Zen",
+    "tag": "Reset",
+    "durationSec": 120,
+    "imageAsset": "assets/images/sunrise.jpg",
+    "audioAsset": "assets/audio/morning_loop.mp3",
+    "description": "A quick reset to start your day.",
+    "sensoryChips": ["Sunlight", "Soft Chimes"]
+  }
+]
