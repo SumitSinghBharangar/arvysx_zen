@@ -1,5 +1,6 @@
 import 'package:arvysx_zen/features/ambience/ambience_provider.dart';
 import 'package:arvysx_zen/features/ambience/screens/ambience_detail_screen.dart';
+import 'package:arvysx_zen/features/player/widgets/mini_player.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -42,94 +43,100 @@ class _AmbienceScreenState extends State<AmbienceScreen> {
         ),
         centerTitle: false,
       ),
-      body: Column(
+      body: Stack(
         children: [
-          // 1. Search Bar
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: "Search ambiences...",
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
-              ),
-              onChanged: (value) {
-                provider.filter(value, provider.selectedTag);
-              },
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // 2. Filter Chips (Horizontal List)
-          SizedBox(
-            height: 40,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              scrollDirection: Axis.horizontal,
-              itemCount: _tags.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final tag = _tags[index];
-                final isSelected = provider.selectedTag == tag;
-                return ChoiceChip(
-                  label: Text(tag),
-                  selected: isSelected,
-                  selectedColor: const Color(0xFF2D3142),
-                  labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : Colors.black87,
+          Column(
+            children: [
+              // 1. Search Bar
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: TextField(
+                  controller: _searchController,
+                  decoration: InputDecoration(
+                    hintText: "Search ambiences...",
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   ),
-                  onSelected: (selected) {
-                    if (selected) {
-                      provider.filter(_searchController.text, tag);
-                    }
+                  onChanged: (value) {
+                    provider.filter(value, provider.selectedTag);
                   },
-                );
-              },
-            ),
-          ),
+                ),
+              ),
 
-          const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-          Expanded(
-            child: provider.isLoading
-                ? const Center(child: CircularProgressIndicator())
-                : provider.ambiences.isEmpty
-                ? _buildEmptyState(provider)
-                : GridView.builder(
-                    padding: const EdgeInsets.all(16),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, // 2 columns
-                          childAspectRatio: 0.8, // Taller cards
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
-                        ),
-                    itemCount: provider.ambiences.length,
-                    itemBuilder: (context, index) {
-                      final ambience = provider.ambiences[index];
-                      return AmbienceCard(
-                        ambience: ambience,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                              builder: (context) =>
-                                  AmbienceDetailsScreen(ambience: ambience),
+              // 2. Filter Chips (Horizontal List)
+              SizedBox(
+                height: 40,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _tags.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  itemBuilder: (context, index) {
+                    final tag = _tags[index];
+                    final isSelected = provider.selectedTag == tag;
+                    return ChoiceChip(
+                      label: Text(tag),
+                      selected: isSelected,
+                      selectedColor: const Color(0xFF2D3142),
+                      labelStyle: TextStyle(
+                        color: isSelected ? Colors.white : Colors.black87,
+                      ),
+                      onSelected: (selected) {
+                        if (selected) {
+                          provider.filter(_searchController.text, tag);
+                        }
+                      },
+                    );
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              Expanded(
+                child: provider.isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : provider.ambiences.isEmpty
+                    ? _buildEmptyState(provider)
+                    : GridView.builder(
+                        padding: const EdgeInsets.all(16),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2, // 2 columns
+                              childAspectRatio: 0.8, // Taller cards
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
                             ),
+                        itemCount: provider.ambiences.length,
+                        itemBuilder: (context, index) {
+                          final ambience = provider.ambiences[index];
+                          return AmbienceCard(
+                            ambience: ambience,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                  builder: (context) =>
+                                      AmbienceDetailsScreen(ambience: ambience),
+                                ),
+                              );
+                            },
                           );
                         },
-                      );
-                    },
-                  ),
+                      ),
+              ),
+            ],
           ),
+
+          const Positioned(left: 0, right: 0, bottom: 0, child: MiniPlayer()),
         ],
       ),
     );
