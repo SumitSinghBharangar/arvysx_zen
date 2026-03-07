@@ -1,5 +1,5 @@
 import 'package:arvysx_zen/features/ambience/ambience_provider.dart';
-import 'package:arvysx_zen/features/ambience/ambience_screen.dart';
+import 'package:arvysx_zen/features/ambience/screens/ambience_screen.dart';
 import 'package:arvysx_zen/features/journal/journal_provider.dart';
 import 'package:arvysx_zen/features/player/player_provider.dart';
 import 'package:flutter/material.dart';

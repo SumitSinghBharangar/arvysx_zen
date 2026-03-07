@@ -1,8 +1,10 @@
 import 'package:arvysx_zen/features/ambience/ambience_provider.dart';
+import 'package:arvysx_zen/features/ambience/screens/ambience_detail_screen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'widgets/ambience_card.dart';
+import '../widgets/ambience_card.dart';
 
 class AmbienceScreen extends StatefulWidget {
   const AmbienceScreen({super.key});
@@ -96,7 +98,6 @@ class _AmbienceScreenState extends State<AmbienceScreen> {
 
           const SizedBox(height: 16),
 
-          // 3. Grid of Ambiences
           Expanded(
             child: provider.isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -117,8 +118,13 @@ class _AmbienceScreenState extends State<AmbienceScreen> {
                       return AmbienceCard(
                         ambience: ambience,
                         onTap: () {
-                          // Navigate to Details Screen (To be built next)
-                          // Navigator.push(...);
+                          Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (context) =>
+                                  AmbienceDetailsScreen(ambience: ambience),
+                            ),
+                          );
                         },
                       );
                     },
